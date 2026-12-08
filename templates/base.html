@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kerala Panchangam 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="w bar">
+      <a class="brand" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="44" height="44">
+        <div><h1>Kerala Panchangam</h1><small>Festivals · Holidays · Malayalam Calendar · 2027</small></div>
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ url_for('home') }}" {% if page == 'calendar' %}aria-current="page"{% endif %}>Calendar</a>
+        <a href="{{ url_for('festivals') }}" {% if page == 'festivals' %}aria-current="page"{% endif %}>Festivals</a>
+        <a href="{{ url_for('holidays') }}" {% if page == 'holidays' %}aria-current="page"{% endif %}>Holidays</a>
+      </nav>
+    </div>
+  </header>
+  {% block hero %}{% endblock %}
+  <main class="w">
+    <form class="search" action="{{ url_for('home') }}" method="get" role="search">
+      <label for="q" class="sr">Search</label>
+      <input id="q" name="q" value="{{ q or '' }}" placeholder="Search a festival or month: Onam, Vishu, Christmas, September" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

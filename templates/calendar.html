@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero">
+  <div class="w">
+    <h2>Every festival, holiday and Malayalam date of 2027</h2>
+    <p>Search a festival or browse month by month.</p>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<div class="banner">{{ banner or "Search any festival, holiday or Malayalam month to find its date." }}</div>
+
+{% if results|length > 1 %}
+<div class="card results">
+  <b>{{ results|length }} matches</b>
+  {% for r in results %}
+    <a href="{{ url_for('home', month=r.date.month, day=r.date.day) }}"><span class="ml">{{ r.festival or r.ml_month }}</span><span>{{ r.date.day }} {{ MONTHS[r.date.month-1][:3] }}</span></a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<section class="grid">
+  <div class="card">
+    <div class="mh">
+      {% if month > 1 %}<a class="nav-btn" href="{{ url_for('home', month=month-1) }}" aria-label="Previous month">‹</a>{% else %}<span class="nav-btn off">‹</span>{% endif %}
+      <div><h2>{{ MONTHS[month-1] }} 2027</h2><small class="ml">{{ ml_range }}</small></div>
+      {% if month < 12 %}<a class="nav-btn" href="{{ url_for('home', month=month+1) }}" aria-label="Next month">›</a>{% else %}<span class="nav-btn off">›</span>{% endif %}
+    </div>
+    <div class="cal">
+      {% for h in ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] %}<div class="dh">{{ h }}</div>{% endfor %}
+      {% for week in weeks %}{% for d in week %}
+        {% if d %}
+        <a class="c{% if d.sunday %} su{% endif %}{% if d.festival and d.holiday and not d.sunday %} ho{% elif d.festival %} fe{% elif d.holiday and not d.sunday %} ho{% endif %}{% if d.date == selected.date %} sel{% endif %}"
+           href="{{ url_for('home', month=month, day=d.date.day) }}">
+          <b>{{ d.date.day }}</b>
+          <span class="m ml">{{ d.ml_month if d.ml_date == 1 else d.ml_date }}</span>
+          {% if d.festival %}<span class="f ml">{{ d.festival }}</span>{% endif %}
+        </a>
+        {% else %}<div class="c blank"></div>{% endif %}
+      {% endfor %}{% endfor %}
+    </div>
+    <div class="leg"><span class="k-fe">Festival</span><span class="k-ho">Holiday</span><span class="k-sel">Selected</span></div>
+  </div>
+
+  <aside>
+    <div class="card">
+      {% if "ഓണം" in selected.festival or "വോണം" in selected.festival %}<div class="pk-wrap" aria-hidden="true"><div class="pookkalam"></div></div>{% endif %}
+      <h3 class="ml">{{ selected.festival or "No festival" }}</h3>
+      <div class="date">{{ pretty(selected) }}</div>
+      <span class="pill ml">{{ selected.ml_month }} {{ selected.ml_date }}</span>
+      <span class="pill ml">{{ selected.ml_day }}</span>
+      <span class="pill">Kollavarsham {{ selected.kollavarsham }}</span>
+      {% if selected.holiday %}<span class="pill">Holiday</span>{% endif %}
+      {% if selected.type %}<p class="muted">{{ selected.type }}</p>{% endif %}
+    </div>
+    <div class="card gap">
+      <h3 class="small">Upcoming events</h3>
+      {% for u in upcoming %}
+        <a class="ev{% if u.holiday %} h{% endif %}" href="{{ url_for('home', month=u.date.month, day=u.date.day) }}">
+          <span class="dot"></span><div><b class="ml">{{ u.festival }}</b><small>{{ pretty(u) }}</small></div>
+        </a>
+      {% else %}<p class="muted">No more events this year.</p>{% endfor %}
+    </div>
+  </aside>
+</section>
+{% endblock %}

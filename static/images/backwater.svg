@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="400" fill="#CFE8F5"/>
+  <circle cx="1280" cy="90" r="42" fill="#F3B63F"/>
+  <path d="M0 230c180-50 360-50 540-10s360 30 540-10 340-30 520 0v190H0z" fill="#7CC4A0"/>
+  <path d="M0 262c200-40 400-40 600-6s400 22 600-8 280-18 400 0v152H0z" fill="#3F9B6E"/>
+  <rect y="278" width="1600" height="122" fill="#3FA7D6"/>
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55">
+    <path d="M40 310c40-8 80-8 120 0s80 8 120 0"/><path d="M420 340c40-8 80-8 120 0s80 8 120 0"/>
+    <path d="M820 316c40-8 80-8 120 0s80 8 120 0"/><path d="M1240 350c40-8 80-8 120 0s80 8 120 0"/>
+    <path d="M200 370c40-8 80-8 120 0s80 8 120 0"/><path d="M1000 376c40-8 80-8 120 0s80 8 120 0"/>
+  </g>
+  <path d="M960 300h290l-30 30H990z" fill="#854F0B"/>
+  <path d="M985 300c0-40 50-60 120-60s120 20 120 60z" fill="#EF9F27"/>
+  <path d="M1010 300c0-22 30-34 95-34s95 12 95 34z" fill="#FAC775"/>
+  <g stroke="#27500A" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M1470 290V150"/><path d="M1470 150c-30-6-52 6-64 26M1470 150c30-6 52 6 64 26M1470 150c-14-24-38-30-56-22M1470 150c14-24 38-30 56-22"/>
+    <path d="M1380 290V190"/><path d="M1380 190c-22-4-38 4-46 20M1380 190c22-4 38 4 46 20"/>
+  </g>
+</svg>

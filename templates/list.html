@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="list">
+  <h2>{{ title }}</h2>
+  <div class="tabs">
+    <a href="?month=all" {% if month == 'all' %}aria-current="true"{% endif %}>All year</a>
+    {% for m in MONTHS %}<a href="?month={{ loop.index }}" {% if month == loop.index|string %}aria-current="true"{% endif %}>{{ m[:3] }}</a>{% endfor %}
+  </div>
+  <div class="card">
+    {% for d in items %}
+      <a class="ev{% if d.holiday %} h{% endif %}" href="{{ url_for('home', month=d.date.month, day=d.date.day) }}">
+        <span class="dot"></span>
+        <div><b class="ml">{{ d.festival or d.type }}</b><small>{{ pretty(d) }} · <span class="ml">{{ d.ml_month }} {{ d.ml_date }}</span></small></div>
+      </a>
+    {% else %}<p class="muted">Nothing here.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
